@@ -1,0 +1,31 @@
+{
+ "duration": 2.67,
+ "voice": "bm_george",
+ "words": [
+  {
+   "text": "Nobody",
+   "start": 0.0,
+   "end": 0.543
+  },
+  {
+   "text": "remembers",
+   "start": 0.543,
+   "end": 1.144
+  },
+  {
+   "text": "perfect.",
+   "start": 1.144,
+   "end": 1.746
+  },
+  {
+   "text": "Go",
+   "start": 1.846,
+   "end": 2.166
+  },
+  {
+   "text": "first.",
+   "start": 2.166,
+   "end": 2.67
+  }
+ ]
+}

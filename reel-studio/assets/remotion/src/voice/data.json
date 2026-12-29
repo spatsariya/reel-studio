@@ -1,0 +1,56 @@
+{
+ "duration": 2.72,
+ "voice": "am_michael",
+ "words": [
+  {
+   "text": "One",
+   "start": 0.0,
+   "end": 0.221
+  },
+  {
+   "text": "percent",
+   "start": 0.221,
+   "end": 0.569
+  },
+  {
+   "text": "a",
+   "start": 0.569,
+   "end": 0.748
+  },
+  {
+   "text": "day",
+   "start": 0.748,
+   "end": 0.969
+  },
+  {
+   "text": "becomes",
+   "start": 0.969,
+   "end": 1.317
+  },
+  {
+   "text": "thirty-seven",
+   "start": 1.317,
+   "end": 1.878
+  },
+  {
+   "text": "x",
+   "start": 1.878,
+   "end": 2.099
+  },
+  {
+   "text": "in",
+   "start": 2.099,
+   "end": 2.278
+  },
+  {
+   "text": "a",
+   "start": 2.278,
+   "end": 2.456
+  },
+  {
+   "text": "year.",
+   "start": 2.456,
+   "end": 2.72
+  }
+ ]
+}

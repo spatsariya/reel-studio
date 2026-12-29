@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>Cinematic</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; }
+#root, .scene { position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden; }
+@font-face { font-family: Gl; src: url(assets/gloock-latin-400-normal.woff2); }
+.scene { background: #1B1F3F; font-family: Gl; color: #FFF3DF; }
+#dawn { position: absolute; inset: 0; background: linear-gradient(#2B2F63 0%, #8B4C7E 34%, #F0805A 58%, #FFD08A 72%); }
+.layer { position: absolute; left: -110px; top: 0; width: 1300px; height: 1920px; }
+#sun { position: absolute; left: -60px; top: 680px; width: 1200px; height: 1200px; background: radial-gradient(circle, #FFF0C2 0 199px, rgba(255,222,150,.8) 201px, rgba(255,205,140,.34) 340px, rgba(255,190,140,0) 590px); }
+#title { position: absolute; left: 90px; top: 270px; width: 900px; font-size: 152px; line-height: .98; letter-spacing: -.02em; }
+#title span { display: inline-block; margin-right: .2em; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="3" data-width="1080" data-height="1920">
+<audio id="mix" src="assets/mix.wav" data-start="0" data-duration="3" data-track-index="9" data-volume="1"></audio>
+<div id="scene" class="scene clip" data-start="0" data-duration="3" data-track-index="0">
+<div id="dawn"></div><div id="sun"></div>
+<svg class="layer" id="l1" viewBox="0 0 1300 1920"><path fill="#A9567A" d="M0 1290 L160 1150 L290 1235 L470 1040 L640 1210 L800 1110 L960 1225 L1130 1060 L1300 1200 V1920 H0Z"/></svg>
+<svg class="layer" id="l2" viewBox="0 0 1300 1920"><path fill="#6B3468" d="M0 1330 L210 1210 L400 1370 L560 1300 L760 1400 L940 1250 L1300 1420 V1920 H0Z"/></svg>
+<svg class="layer" id="l3" viewBox="0 0 1300 1920"><path fill="#33204F" d="M0 1480 C240 1390 420 1480 650 1470 C900 1460 1080 1380 1300 1450 V1920 H0Z"/>
+  <path id="road" fill="#FFC98A" d="M660 1470 C600 1520 780 1560 700 1620 C590 1700 380 1740 330 1920 H760 C780 1790 900 1700 870 1620 C840 1550 650 1530 672 1470 Z"/></svg>
+<svg class="layer" id="l4" viewBox="0 0 1300 1920" fill="#120E26"><path d="M0 1700 C120 1660 220 1760 330 1920 H0Z M1300 1640 C1120 1660 980 1780 940 1920 H1300Z"/>
+  <path d="M170 1800 L230 1390 L290 1800Z M60 1800 L130 1290 L200 1800Z M1080 1800 L1150 1330 L1220 1800Z M1180 1800 L1240 1220 L1300 1800Z"/></svg>
+<div id="title"><span>Some</span><span>roads</span><span>only</span><span>open</span><span>at</span><span>dawn.</span></div>
+</div>
+</div>
+<script>
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({ paused: true });
+// voice.json word starts plus the 0.3s lead
+const words = [0, .347, .828, 1.309, 1.79, 2.003].map((t) => t + .3);
+tl.fromTo("#sun", { y: 330 }, { y: -130, duration: 3, ease: "sine.out" }, 0)
+  .fromTo("#dawn", { filter: "brightness(.42) saturate(.8)" }, { filter: "brightness(1.06) saturate(1.1)", duration: 2.7, ease: "sine.inOut" }, 0)
+  .fromTo("#l1", { filter: "brightness(.45)" }, { x: -14, scale: 1.02, filter: "brightness(1.1)", duration: 3, ease: "none" }, 0)
+  .fromTo("#l2", { filter: "brightness(.5)" }, { x: 20, scale: 1.05, filter: "brightness(1.1)", duration: 3, ease: "none" }, 0)
+  .fromTo("#l3", { filter: "brightness(.55)" }, { scale: 1.1, filter: "brightness(1.1)", duration: 3, ease: "none", transformOrigin: "52% 78%" }, 0)
+  .fromTo("#l4", { scale: 1.02 }, { scale: 1.3, duration: 3, ease: "none", transformOrigin: "50% 80%" }, 0)
+  .fromTo("#road", { fill: "#6A4668" }, { fill: "#FFC98A", duration: 1.1, ease: "power2.in" }, 1.3);
+gsap.utils.toArray("#title span").forEach((el, i) =>
+  tl.fromTo(el, { opacity: i ? 0 : .5, y: 26 }, { opacity: 1, y: 0, duration: .4, ease: "power2.out" }, words[i] - .1));
+window.__timelines["main"] = tl;
+tl.seek(0);
+</script>
+</body>
+</html>

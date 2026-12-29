@@ -1,0 +1,46 @@
+{
+ "duration": 2.537,
+ "voice": "am_fenrir",
+ "words": [
+  {
+   "text": "Cut",
+   "start": 0.0,
+   "end": 0.249
+  },
+  {
+   "text": "the",
+   "start": 0.249,
+   "end": 0.402
+  },
+  {
+   "text": "pauses.",
+   "start": 0.402,
+   "end": 0.841
+  },
+  {
+   "text": "Punch",
+   "start": 1.021,
+   "end": 1.385
+  },
+  {
+   "text": "in.",
+   "start": 1.385,
+   "end": 1.647
+  },
+  {
+   "text": "Loop",
+   "start": 1.827,
+   "end": 2.11
+  },
+  {
+   "text": "the",
+   "start": 2.11,
+   "end": 2.255
+  },
+  {
+   "text": "end.",
+   "start": 2.255,
+   "end": 2.537
+  }
+ ]
+}

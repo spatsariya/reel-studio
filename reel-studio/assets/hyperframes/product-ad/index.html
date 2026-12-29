@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>Product ad</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; }
+#root, .scene { position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden; }
+@font-face { font-family: Bag; src: url(assets/bagel-fat-one-latin-400-normal.woff2); }
+.scene { background: #FF5E7A; font-family: Bag; color: #FFF6D8; }
+#sweep { position: absolute; left: -260px; top: 1240px; width: 1600px; height: 1600px; border-radius: 50%; background: #FFB199; }
+.word { position: absolute; left: 0; width: 1080px; text-align: center; line-height: .8; }
+#w1 { top: 190px; font-size: 356px; } #w2 { top: 190px; font-size: 356px; } #w3 { top: 190px; font-size: 356px; color: #5A0F2E; }
+#can { position: absolute; left: 315px; top: 600px; width: 450px; height: 900px; }
+#body { position: absolute; inset: 44px 0 34px; border-radius: 46px 46px 58px 58px; overflow: hidden; background: #FFF6D8; }
+#wrap { position: absolute; left: 0; top: 0; height: 100%; width: 1800px; }
+#shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(90,15,46,.5) 0, rgba(90,15,46,0) 24%, rgba(255,255,255,.65) 33%, rgba(255,255,255,0) 45%, rgba(90,15,46,0) 66%, rgba(90,15,46,.45) 100%); }
+#lid { position: absolute; left: 34px; right: 34px; top: 0; height: 70px; border-radius: 40px 40px 0 0; background: linear-gradient(90deg, #8f8a94, #fff 32%, #c4c0c9 60%, #837d88); }
+#base { position: absolute; left: 40px; right: 40px; bottom: 0; height: 60px; border-radius: 0 0 40px 40px; background: linear-gradient(90deg, #8f8a94, #fff 32%, #c4c0c9 60%, #837d88); }
+.slice { position: absolute; width: 270px; height: 270px; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="3" data-width="1080" data-height="1920">
+<audio id="mix" src="assets/mix.wav" data-start="0" data-duration="3" data-track-index="9" data-volume="1"></audio>
+<div id="scene" class="scene clip" data-start="0" data-duration="3" data-track-index="0">
+<div id="sweep"></div>
+<div class="word" id="w1">Cold.</div><div class="word" id="w2">Pink.</div><div class="word" id="w3">Gone.</div>
+<div id="can"><div id="lid"></div><div id="base"></div><div id="body">
+  <svg id="wrap" viewBox="0 0 1800 822" preserveAspectRatio="none">
+    <defs><g id="face"><rect width="900" height="822" fill="#FFF6D8"/><path d="M0 560 C150 500 300 640 450 560 C600 480 750 640 900 560 V822 H0Z" fill="#FF5E7A"/><path d="M0 640 C150 580 300 720 450 640 C600 560 750 720 900 640 V822 H0Z" fill="#5A0F2E"/>
+      <circle cx="225" cy="190" r="92" fill="#FF8A5B"/><circle cx="225" cy="190" r="70" fill="#FF5E7A"/>
+      <text x="225" y="430" text-anchor="middle" font-family="Bag" font-size="126" fill="#5A0F2E">Pomi</text><text x="225" y="492" text-anchor="middle" font-family="Bag" font-size="42" fill="#FF5E7A">pomelo fizz</text>
+      <circle cx="675" cy="300" r="150" fill="#FF8A5B"/><circle cx="675" cy="300" r="112" fill="#FFF6D8"/></g></defs>
+    <use href="#face"/><use href="#face" x="900"/>
+  </svg><div id="shade"></div></div></div>
+<svg class="slice" id="s1" viewBox="-100 -100 200 200"><circle r="98" fill="#FF8A5B"/><circle r="84" fill="#FFF6D8"/><g fill="#FF3F63"><path transform="rotate(0)" d="M0 -8 L25 -66 Q0 -84 -25 -66Z"/><path transform="rotate(45)" d="M0 -8 L25 -66 Q0 -84 -25 -66Z"/><path transform="rotate(90)" d="M0 -8 L25 -66 Q0 -84 -25 -66Z"/><path transform="rotate(135)" d="M0 -8 L25 -66 Q0 -84 -25 -66Z"/><path transform="rotate(180)" d="M0 -8 L25 -66 Q0 -84 -25 -66Z"/><path transform="rotate(225)" d="M0 -8 L25 -66 Q0 -84 -25 -66Z"/><path transform="rotate(270)" d="M0 -8 L25 -66 Q0 -84 -25 -66Z"/><path transform="rotate(315)" d="M0 -8 L25 -66 Q0 -84 -25 -66Z"/></g></svg>
+<svg class="slice" id="s2" viewBox="-100 -100 200 200"><circle r="98" fill="#FF8A5B"/><circle r="84" fill="#FFF6D8"/><g fill="#FF3F63"><path transform="rotate(0)" d="M0 -8 L25 -66 Q0 -84 -25 -66Z"/><path transform="rotate(45)" d="M0 -8 L25 -66 Q0 -84 -25 -66Z"/><path transform="rotate(90)" d="M0 -8 L25 -66 Q0 -84 -25 -66Z"/><path transform="rotate(135)" d="M0 -8 L25 -66 Q0 -84 -25 -66Z"/><path transform="rotate(180)" d="M0 -8 L25 -66 Q0 -84 -25 -66Z"/><path transform="rotate(225)" d="M0 -8 L25 -66 Q0 -84 -25 -66Z"/><path transform="rotate(270)" d="M0 -8 L25 -66 Q0 -84 -25 -66Z"/><path transform="rotate(315)" d="M0 -8 L25 -66 Q0 -84 -25 -66Z"/></g></svg>
+<svg class="slice" id="s3" viewBox="-100 -100 200 200"><circle r="98" fill="#FF8A5B"/><circle r="84" fill="#FFF6D8"/><g fill="#FF3F63"><path transform="rotate(0)" d="M0 -8 L25 -66 Q0 -84 -25 -66Z"/><path transform="rotate(45)" d="M0 -8 L25 -66 Q0 -84 -25 -66Z"/><path transform="rotate(90)" d="M0 -8 L25 -66 Q0 -84 -25 -66Z"/><path transform="rotate(135)" d="M0 -8 L25 -66 Q0 -84 -25 -66Z"/><path transform="rotate(180)" d="M0 -8 L25 -66 Q0 -84 -25 -66Z"/><path transform="rotate(225)" d="M0 -8 L25 -66 Q0 -84 -25 -66Z"/><path transform="rotate(270)" d="M0 -8 L25 -66 Q0 -84 -25 -66Z"/><path transform="rotate(315)" d="M0 -8 L25 -66 Q0 -84 -25 -66Z"/></g></svg>
+<svg class="slice" id="s4" viewBox="-100 -100 200 200"><circle r="98" fill="#FF8A5B"/><circle r="84" fill="#FFF6D8"/><g fill="#FF3F63"><path transform="rotate(0)" d="M0 -8 L25 -66 Q0 -84 -25 -66Z"/><path transform="rotate(45)" d="M0 -8 L25 -66 Q0 -84 -25 -66Z"/><path transform="rotate(90)" d="M0 -8 L25 -66 Q0 -84 -25 -66Z"/><path transform="rotate(135)" d="M0 -8 L25 -66 Q0 -84 -25 -66Z"/><path transform="rotate(180)" d="M0 -8 L25 -66 Q0 -84 -25 -66Z"/><path transform="rotate(225)" d="M0 -8 L25 -66 Q0 -84 -25 -66Z"/><path transform="rotate(270)" d="M0 -8 L25 -66 Q0 -84 -25 -66Z"/><path transform="rotate(315)" d="M0 -8 L25 -66 Q0 -84 -25 -66Z"/></g></svg>
+</div>
+</div>
+<script>
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({ paused: true });
+// voice lands: cold .25, pink .65, gone 1.21, noon 1.73, where the can leaves
+tl.fromTo("#can", { y: 1100, rotation: 26 }, { y: 0, rotation: -7, duration: .6, ease: "back.out(1.4)" }, 0)
+  .fromTo("#wrap", { x: -1350 }, { x: 0, duration: 1.75, ease: "power3.out" }, 0)
+  .fromTo("#sweep", { y: 500 }, { y: 0, duration: .6, ease: "power3.out" }, 0)
+  .set("#w2", { autoAlpha: 0 }, 0).set("#w3", { autoAlpha: 0 }, 0)
+  .fromTo("#w1", { scale: .7 }, { scale: 1, duration: .3, ease: "back.out(2)" }, 0)
+  .set("#w1", { autoAlpha: 0 }, .65).set("#w2", { autoAlpha: 1 }, .65)
+  .fromTo("#w2", { scale: .8 }, { scale: 1, duration: .3, ease: "back.out(2)" }, .65)
+  .set("#w2", { autoAlpha: 0 }, 1.21).set("#w3", { autoAlpha: 1 }, 1.21)
+  .to("#scene", { backgroundColor: "#FFD25E", duration: .2 }, 1.21)
+  .fromTo("#w3", { scale: .8 }, { scale: 1, duration: .3, ease: "back.out(2)" }, 1.21)
+  .to("#can", { rotation: 5, duration: 1.15, ease: "sine.inOut" }, .6)
+  .to("#can", { y: 40, scaleY: .95, duration: .1, ease: "power2.out" }, 1.65)
+  .to("#can", { y: -1900, scaleY: 1.08, rotation: 14, duration: .42, ease: "power2.in" }, 1.75);
+[["#s1", 20, 640, -30], ["#s2", 800, 760, 60], ["#s3", -10, 1290, 120], ["#s4", 790, 1330, -80]].forEach(([id, x, y, r], i) =>
+  tl.fromTo(id, { x: 405, y: 950, scale: 0, rotation: 0 }, { x, y, scale: 1, rotation: r, duration: .6, ease: "back.out(1.5)" }, .3 + i * .06)
+    .to(id, { rotation: r + 60, y: y + (i % 2 ? 40 : -40), duration: 2, ease: "sine.inOut" }, .95 + i * .06));
+window.__timelines["main"] = tl;
+tl.seek(0);
+</script>
+</body>
+</html>

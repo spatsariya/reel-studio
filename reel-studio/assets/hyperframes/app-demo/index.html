@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>App demo</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; }
+#root, .scene { position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden; }
+@font-face { font-family: Fig; font-weight: 600; src: url(assets/figtree-latin-600-normal.woff2); }
+@font-face { font-family: Fig; font-weight: 800; src: url(assets/figtree-latin-800-normal.woff2); }
+:root { --ground: #BFF36B; --ink: #10240F; --run: #1F8A3B; --paper: #FFFFFF; }
+.scene { background: var(--ground); font-family: Fig; font-weight: 600; color: var(--ink); }
+#line { position: absolute; left: 0; width: 100%; top: 170px; text-align: center; font-weight: 800; font-size: 112px; letter-spacing: -.045em; }
+#phone { position: absolute; left: 150px; top: 370px; width: 780px; height: 1760px; border-radius: 110px; background: var(--ink); padding: 22px; }
+#screen { position: relative; width: 100%; height: 100%; border-radius: 90px; background: var(--paper); overflow: hidden; }
+#day { position: absolute; left: 60px; top: 74px; font-size: 44px; }
+#streak { position: absolute; right: 60px; top: 74px; font-size: 44px; font-weight: 800; color: var(--run); }
+#ring { position: absolute; left: 108px; top: 180px; }
+#km { position: absolute; left: 0; width: 100%; top: 340px; text-align: center; font-weight: 800; font-size: 190px; letter-spacing: -.06em; line-height: 1; }
+#unit { position: absolute; left: 0; width: 100%; top: 530px; text-align: center; font-size: 42px; }
+#days { position: absolute; left: 60px; right: 60px; top: 770px; height: 90px; display: flex; justify-content: space-between; }
+.d { width: 78px; height: 78px; border-radius: 50%; background: #E4EBDD; display: grid; place-items: center; font-size: 34px; font-weight: 800; }
+.d.on { background: var(--run); color: #fff; }
+#btn { position: absolute; left: 60px; right: 60px; top: 920px; height: 176px; border-radius: 88px; background: var(--ink); color: #fff; font-size: 66px; font-weight: 800; letter-spacing: -.02em; }
+#btn span { position: absolute; inset: 0; display: grid; place-items: center; }
+#done { background: var(--run); border-radius: 88px; }
+#finger { position: absolute; left: 610px; top: 1370px; width: 130px; height: 130px; border-radius: 50%; background: rgba(16,36,15,.28); border: 8px solid #fff; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="3" data-width="1080" data-height="1920">
+<audio id="mix" src="assets/mix.wav" data-start="0" data-duration="3" data-track-index="9" data-volume="1"></audio>
+<div id="scene" class="scene clip" data-start="0" data-duration="3" data-track-index="0">
+<div id="line">One tap. Logged.</div>
+<div id="phone"><div id="screen">
+  <div id="day">Tuesday</div><div id="streak">4 day streak</div>
+  <svg id="ring" width="520" height="520" viewBox="0 0 520 520"><circle cx="260" cy="260" r="225" fill="none" stroke="#E4EBDD" stroke-width="54"/><circle id="arc" cx="260" cy="260" r="225" fill="none" stroke="#1F8A3B" stroke-width="54" stroke-linecap="round" stroke-dasharray="1414" stroke-dashoffset="1060" transform="rotate(-90 260 260)"/></svg>
+  <div id="km">1.3</div><div id="unit">of 5 km today</div>
+  <div id="days"><div class="d on">F</div><div class="d on">S</div><div class="d on">S</div><div class="d on">M</div><div class="d" id="today">T</div><div class="d">W</div><div class="d">T</div></div>
+  <div id="btn"><span id="ask">Log run</span><span id="done">Logged</span></div>
+</div></div>
+<div id="finger"></div>
+</div>
+</div>
+<script>
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({ paused: true });
+const TAP = 1.25; // lands on the word "tap"
+const n = { v: 1.3 };
+const km = document.getElementById("km"), streak = document.getElementById("streak");
+tl.fromTo("#phone", { y: 260, rotation: -5 }, { y: 0, rotation: 0, duration: .55, ease: "back.out(1.3)" }, 0)
+  .fromTo("#line", { y: -60 }, { y: 0, duration: .4, ease: "power3.out" }, 0)
+  .fromTo("#finger", { x: 330, y: 420 }, { x: 0, y: 0, duration: .7, ease: "power2.inOut" }, .5)
+  .to("#finger", { scale: .74, duration: .08 }, TAP - .06)
+  .to("#btn", { scale: .94, duration: .08 }, TAP - .02)
+  .to("#btn", { scale: 1, duration: .45, ease: "elastic.out(1,.5)" }, TAP + .08)
+  .to("#finger", { scale: 1.5, autoAlpha: 0, duration: .3 }, TAP + .08)
+  .fromTo("#done", { clipPath: "circle(0% at 74% 55%)" }, { clipPath: "circle(120% at 74% 55%)", duration: .35, ease: "power2.out" }, TAP + .04)
+  .to("#arc", { attr: { "stroke-dashoffset": 0 }, duration: .7, ease: "power3.inOut" }, TAP + .08)
+  .to(n, { v: 5, duration: .7, ease: "power3.inOut", onUpdate: () => { km.textContent = n.v.toFixed(1); streak.textContent = (n.v > 4.95 ? 5 : 4) + " day streak"; } }, TAP + .08)
+  .to("#today", { backgroundColor: "#1F8A3B", color: "#ffffff", duration: .05 }, 1.95)
+  .fromTo("#today", { scale: 1 }, { scale: 1.35, duration: .12, yoyo: true, repeat: 1 }, 1.95)
+  .to("#ring", { scale: 1.05, duration: .14, yoyo: true, repeat: 1, transformOrigin: "50% 50%" }, 1.95)
+  .to("#phone", { y: -34, duration: .9, ease: "sine.inOut" }, 2.1);
+window.__timelines["main"] = tl;
+tl.seek(0);
+</script>
+</body>
+</html>

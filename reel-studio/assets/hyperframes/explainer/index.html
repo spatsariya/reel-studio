@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>Explainer</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; }
+#root, .scene { position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden; }
+@font-face { font-family: Out; font-weight: 600; src: url(assets/outfit-latin-600-normal.woff2); }
+@font-face { font-family: Out; font-weight: 800; src: url(assets/outfit-latin-800-normal.woff2); }
+.scene { background: #06302F; font-family: Out; font-weight: 600; color: #F4FFFB; }
+#title { position: absolute; left: 80px; top: 240px; width: 900px; font-weight: 800; font-size: 116px; line-height: .98; letter-spacing: -.035em; }
+.tag { position: absolute; left: 80px; font-size: 56px; font-weight: 800; }
+#tn { top: 640px; color: #FF8A5B; } #to { top: 1440px; color: #4FE3D0; }
+#ts { top: 1190px; width: 1080px; left: 0; text-align: center; font-size: 150px; letter-spacing: -.04em; }
+svg { position: absolute; left: 0; top: 0; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="3" data-width="1080" data-height="1920">
+<audio id="mix" src="assets/mix.wav" data-start="0" data-duration="3" data-track-index="9" data-volume="1"></audio>
+<div id="scene" class="scene clip" data-start="0" data-duration="3" data-track-index="0">
+<div id="title">How headphones erase noise</div>
+<svg width="1080" height="1920" viewBox="0 0 1080 1920" fill="none" stroke-width="26" stroke-linecap="round">
+  <path id="flat" d="M-20 1080 H1100" stroke="#F4FFFB" />
+  <path id="noise" stroke="#FF8A5B" /><path id="anti" stroke="#4FE3D0" />
+</svg>
+<div class="tag" id="tn">Noise</div><div class="tag" id="to">Its exact opposite</div>
+<div class="tag" id="ts">Silence</div>
+</div>
+</div>
+<script>
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({ paused: true });
+// Both curves come from one function, and the opposite is literally its negative,
+// so when they meet the sum really is zero.
+const s = { phase: 0, noiseY: 860, antiY: 1290, amp: 135, grow: 0 };
+const shape = (x) => Math.sin(x / 74) * .72 + Math.sin(x / 31 + 1) * .28;
+const path = (cy, a, upTo) => {
+  let d = "";
+  for (let x = -20; x <= upTo; x += 6) d += (d ? "L" : "M") + x + " " + (cy + a * shape(x + s.phase)).toFixed(1);
+  return d || "M-60 0";
+};
+const draw = () => {
+  document.getElementById("noise").setAttribute("d", path(s.noiseY, s.amp, 1100));
+  document.getElementById("anti").setAttribute("d", path(s.antiY, -s.amp, -20 + 1120 * s.grow));
+};
+tl.to(s, { phase: 900, duration: 3, ease: "none", onUpdate: draw }, 0)
+  .fromTo("#title", { y: 40 }, { y: 0, duration: .4, ease: "power3.out" }, 0)
+  .to(s, { grow: 1, duration: .6, ease: "power2.inOut" }, .9)
+  .fromTo("#to", { autoAlpha: 0, x: -60 }, { autoAlpha: 1, x: 0, duration: .35, ease: "power3.out" }, 1.1)
+  .to(s, { noiseY: 1080, antiY: 1080, duration: .5, ease: "power3.in" }, 1.75)
+  .to(["#tn", "#to"], { autoAlpha: 0, duration: .2 }, 1.9)
+  .to(s, { amp: 0, duration: .16, ease: "power2.out" }, 2.22)
+  .fromTo("#flat", { autoAlpha: 0 }, { autoAlpha: 1, duration: .05 }, 2.32)
+  .to(["#noise", "#anti"], { autoAlpha: 0, duration: .06 }, 2.36)
+  .fromTo("#ts", { autoAlpha: 0 }, { autoAlpha: 1, duration: .3, ease: "power2.out" }, 2.34);
+draw();
+window.__timelines["main"] = tl;
+tl.seek(0);
+</script>
+</body>
+</html>

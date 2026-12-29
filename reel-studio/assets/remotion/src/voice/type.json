@@ -1,0 +1,36 @@
+{
+ "duration": 2.048,
+ "voice": "am_puck",
+ "words": [
+  {
+   "text": "Stop",
+   "start": 0.0,
+   "end": 0.336
+  },
+  {
+   "text": "scrolling.",
+   "start": 0.336,
+   "end": 0.858
+  },
+  {
+   "text": "This",
+   "start": 1.038,
+   "end": 1.242
+  },
+  {
+   "text": "took",
+   "start": 1.242,
+   "end": 1.445
+  },
+  {
+   "text": "one",
+   "start": 1.445,
+   "end": 1.649
+  },
+  {
+   "text": "prompt.",
+   "start": 1.649,
+   "end": 2.048
+  }
+ ]
+}
