@@ -1,4 +1,4 @@
-![Reel Studio: describe a video, and Claude writes it, voices it, animates it and renders it](samples/banner.png)
+![Reel Studio: describe a video, and Claude writes it, voices it, animates it and renders it](samples/cover.png)
 
 # Reel Studio
 
@@ -16,13 +16,13 @@ Eight starting points, each shown as a 3 second sample. Click one to open the vi
 
 | Kinetic type | Data story | Podcast clip | Listicle |
 |:---:|:---:|:---:|:---:|
-| [<img src="samples/gif/01-kinetic-type.gif" width="190" alt="The words Stop scrolling, this took one prompt, filling the screen as they are spoken">](samples/01-kinetic-type.mp4) | [<img src="samples/gif/02-data-story.gif" width="190" alt="A curve and a number climbing together to 37.8 times">](samples/02-data-story.mp4) | [<img src="samples/gif/03-podcast-clip.gif" width="190" alt="Two illustrated podcast hosts with a caption between them">](samples/03-podcast-clip.mp4) | [<img src="samples/gif/04-listicle.gif" width="190" alt="Three editing tips, each acted out by its graphic">](samples/04-listicle.mp4) |
+| [<img src="samples/gif/01-kinetic-type.gif" width="168" alt="The words Stop scrolling, this took one prompt, filling the screen as they are spoken">](samples/01-kinetic-type.mp4) | [<img src="samples/gif/02-data-story.gif" width="168" alt="A curve and a number climbing together to 37.8 times">](samples/02-data-story.mp4) | [<img src="samples/gif/03-podcast-clip.gif" width="168" alt="Two illustrated podcast hosts with a caption between them">](samples/03-podcast-clip.mp4) | [<img src="samples/gif/04-listicle.gif" width="168" alt="Three editing tips, each acted out by its graphic">](samples/04-listicle.mp4) |
 | Hooks and statements | Numbers and growth | Audiograms and interviews | Tips and steps |
 | Remotion | Remotion | Remotion | Remotion |
 
 | App demo | Explainer | Cinematic | Product ad |
 |:---:|:---:|:---:|:---:|
-| [<img src="samples/gif/05-app-demo.gif" width="190" alt="A tap in a running app fills the daily goal ring">](samples/05-app-demo.mp4) | [<img src="samples/gif/06-explainer.gif" width="190" alt="A sound wave and its opposite meet and become a flat line">](samples/06-explainer.mp4) | [<img src="samples/gif/07-cinematic.gif" width="190" alt="The sun rises behind layered mountains and lights a road">](samples/07-cinematic.mp4) | [<img src="samples/gif/08-product-ad.gif" width="190" alt="A spinning drink can surrounded by pomelo slices">](samples/08-product-ad.mp4) |
+| [<img src="samples/gif/05-app-demo.gif" width="168" alt="A tap in a running app fills the daily goal ring">](samples/05-app-demo.mp4) | [<img src="samples/gif/06-explainer.gif" width="168" alt="A sound wave and its opposite meet and become a flat line">](samples/06-explainer.mp4) | [<img src="samples/gif/07-cinematic.gif" width="168" alt="The sun rises behind layered mountains and lights a road">](samples/07-cinematic.mp4) | [<img src="samples/gif/08-product.gif" width="168" alt="A spinning drink can surrounded by pomelo slices">](samples/08-product-ad.mp4) |
 | Features and launches | How things work | Mood, story, titles | Products and offers |
 | HyperFrames | HyperFrames | HyperFrames | HyperFrames |
 
